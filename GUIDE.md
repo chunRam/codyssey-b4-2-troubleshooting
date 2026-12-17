@@ -55,7 +55,7 @@ Ubuntu 24.04 ARM64에서 교육용 `agent-leak-app`을 장애별로 두 번씩 �
 | [results/](results/) | 부팅 기록, 비교표, 실행별 결과 폴더 |
 
 <details>
-<summary><strong>한 번 실행하면 생기는 파일 7개와 읽는 순서</strong></summary>
+<summary><strong>기본 실행 결과 7개와 선택적 스택 기록</strong></summary>
 
 1. `run.txt`에서 설정과 시작 시각, 대상 `pid`, 관찰 제한 여부, 종료 코드를 봅니다.
 2. `process.log`에서 해당 PID의 명령이 선택한 실행 파일과 일치하는지 확인합니다.
@@ -64,6 +64,8 @@ Ubuntu 24.04 ARM64에서 교육용 `agent-leak-app`을 장애별로 두 번씩 �
 5. `threads.log`에서 스레드별 누적 CPU 시간과 대기 위치를 봅니다.
 6. `app.log`에서 힙, 부하, 잠금 획득과 대기 등 마지막 작업을 찾습니다.
 7. `console.log`에서 부팅 경고와 종료 직전 메시지를 봅니다. 앱 로그에 없는 종료 문구도 있습니다.
+
+[추가 교착상태 실험](reports/03-deadlock.md#q15)에서는 `STACK_TOOL`을 지정해 `stack.log`도 저장합니다.
 
 같은 PID가 여러 실험에 나올 수 있습니다. 폴더 하나가 한 번의 실행이므로 다른 폴더의 PID와 시각을 섞지 마세요.
 

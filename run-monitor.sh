@@ -15,11 +15,20 @@ top_interval=${5:-1}
 [[ $cpu =~ ^[1-9][0-9]{1,2}$ && $cpu -ge 10 && $cpu -le 100 ]]
 [[ $threads == true || $threads == false ]]
 [[ $seconds =~ ^[1-9][0-9]{0,3}$ && $seconds -le 3600 ]]
+# Optional Linux py-spy binary for two snapshots of the lab process.
+docker_args=(--rm -i)
+if [[ -n ${STACK_TOOL:-} ]]; then
+    if [[ $STACK_TOOL != /* || ! -f $STACK_TOOL || ! -x $STACK_TOOL || $threads != true || $seconds -lt 20 ]]; then
+        echo 'STACK_TOOL requires an absolute executable path, threads=true and at least 20 seconds.' >&2
+        exit 2
+    fi
+    docker_args+=(-v "$STACK_TOOL:/py-spy:ro")
+fi
 mkdir -p results
 out=$(mktemp -d "results/$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")
 echo "Output: $out"
 unzip -p agent-app-leak.zip "$binary" |
-docker run --rm -i -e AGENT_TEST_KEY --platform "$platform" -e AGENT_BIN="$binary" --network none --user 1000:1000 \
+docker run "${docker_args[@]}" -e AGENT_TEST_KEY --platform "$platform" -e AGENT_BIN="$binary" --network none --user 1000:1000 \
     --cpus 1 --memory 1g --memory-swap 1g --pids-limit 64 \
     --cap-drop ALL --security-opt no-new-privileges --read-only \
     --tmpfs /tmp:rw,exec,nosuid,nodev,size=256m \
@@ -81,13 +90,25 @@ docker run --rm -i -e AGENT_TEST_KEY --platform "$platform" -e AGENT_BIN="$binar
         kill -KILL "$pid" 2>/dev/null || true
      fi) &
     timer=$!
+    files=(run.txt process.log console.log app.log monitor.csv top.log threads.log)
+    if [[ -x /py-spy ]]; then
+        files+=(stack.log)
+        {
+            /py-spy --version
+            for delay in 12 4; do
+                sleep "$delay"
+                echo "utc=$(date -u +%FT%T.%3NZ) pid=$pid"
+                timeout 3 /py-spy dump --pid "$pid"
+            done
+        } > stack.log
+    fi
     rc=0
     wait "$launcher" || rc=$?
     echo "end=$(date -u +%FT%T.%3NZ) exit=$rc" >> run.txt
     kill "$timer" 2>/dev/null || true
     wait "$monitor"
     cp "$AGENT_LOG_DIR/agent_app.log" app.log
-    tar -cf - run.txt process.log console.log app.log monitor.csv top.log threads.log
+    tar -cf - "${files[@]}"
 ' | tar -xf - -C "$out"
 cat "$out/run.txt"
 head -3 "$out/monitor.csv"

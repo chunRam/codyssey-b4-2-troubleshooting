@@ -19,6 +19,15 @@ bash replay.sh all
 
 새 실험은 [준비 및 실행 절차](GUIDE.md#setup)와 [키 설정](GUIDE.md#key)을 먼저 확인하세요. [이슈 템플릿](reports/template.md) · [관제 스크립트](monitor.sh) · [스케줄링 분석](reports/04-scheduling.md)
 
+## 추가 증거 확인
+
+아래 명령은 교착상태에서 수집한 호출 스택 두 건을 읽고 메모리 경보 시점을 계산합니다. Docker나 실습 키는 필요 없습니다. 실제 알림은 전송하지 않습니다.
+
+```bash
+cat results/20261217T225648Z-Cgk2Qg/stack.log
+python3 replay-alerts.py
+```
+
 ## 평가 문항별 바로가기
 
 | 평가 문항 | 하이퍼링크 |
@@ -37,9 +46,9 @@ bash replay.sh all
 | 12. 메모리 보호 이유 | [답변](reports/review.md#q12) |
 | 13. CPU 보호 이유 | [답변](reports/review.md#q13) |
 | 14. 교착 원리 | [답변](reports/review.md#q14) |
-| 15. 잠금 관계 추적 | [답변](reports/review.md#q15) |
-| 16. 누수 조기 경보 | [답변](reports/review.md#q16) |
-| 17. 가장 치명적인 장애 | [답변](reports/review.md#q17) |
-| 18. 메모리 부족과 교착이 겹칠 때 | [답변](reports/review.md#q18) |
+| 15. 잠금 관계 추적 | [잠금 로그와 스택 2회](reports/03-deadlock.md#q15) |
+| 16. 누수 조기 경보 | [샘플링·탐지·알림 검증](reports/04-operations.md#q16) |
+| 17. 가장 치명적인 장애 | [치명도 비교와 예방책](reports/04-operations.md#q17) |
+| 18. 메모리 부족과 교착이 겹칠 때 | [우선순위와 복구 절차](reports/04-operations.md#q18) |
 | 19. 코드에서 예방하기 | [답변](reports/review.md#q19) |
-| 20. 다시 실험한다면 | [답변](reports/review.md#q20) |
+| 20. 다시 실험한다면 | [개선·문서화·자동화](reports/05-retrospective.md) |
