@@ -17,7 +17,7 @@ bash run-monitor.sh 128 30 false 90
 
 ### 물리 메모리와 힙이 함께 증가했다
 
-[프로세스 목록](../results/20261217T142057Z-lWctvX/process.log)에서 포트 15034를 연 앱의 PID 17을 확인했다. [monitor.sh](../monitor.sh)는 `ps -p "$pid" -o etimes=,stat=,rss=`로 약 1초마다 물리 메모리에 올라와 있는 양(RSS)을 읽고 KiB를 1024로 나눠 MiB로 기록한다. 아래는 128MB 실행의 [관제표](../results/20261217T142057Z-lWctvX/monitor.csv)와 [앱 로그](../results/20261217T142057Z-lWctvX/app.log)를 시각순으로 맞춘 결과다.
+[실행 기록](../results/20261217T142057Z-lWctvX/run.txt)에서 포트 15034를 연 PID 17을 찾고 [프로세스 목록](../results/20261217T142057Z-lWctvX/process.log)에서 앱 이름을 확인했다. [monitor.sh](../monitor.sh)는 `ps -p "$pid" -o etimes=,stat=,rss=`로 약 1초마다 물리 메모리에 올라와 있는 양(RSS)을 읽고 KiB를 1024로 나눠 MiB로 기록한다. 아래는 128MB 실행의 [관제표](../results/20261217T142057Z-lWctvX/monitor.csv)와 [앱 로그](../results/20261217T142057Z-lWctvX/app.log)를 시각순으로 맞춘 결과다.
 
 | 관제 시각(UTC) | 경과 | PID | RSS | 가장 최근 앱 힙 기록 |
 |---|---:|---:|---:|---:|
@@ -30,7 +30,7 @@ bash run-monitor.sh 128 30 false 90
 
 ### 두 실행의 종료 직전과 직후
 
-[64MB 실행 콘솔](../results/20261217T142048Z-cs2J2m/console.log)에서 힙 75MB에 도달한 시점의 기록을 발췌했다.
+[64MB 실행 콘솔](../results/20261217T142048Z-cs2J2m/console.log#L30-L39)에서 힙 75MB에 도달한 시점의 기록을 발췌했다.
 
 ```text
 2026-12-17 14:20:57,085 [CRITICAL] [MemoryGuard] Memory limit exceeded (75MB >= 64MB) / (Recommend Over 256MB)
@@ -39,7 +39,7 @@ bash run-monitor.sh 128 30 false 90
 Killed
 ```
 
-[128MB 실행 콘솔](../results/20261217T142057Z-lWctvX/console.log)에서도 같은 보호 기능이 작동했다.
+[128MB 실행 콘솔](../results/20261217T142057Z-lWctvX/console.log#L35-L42)에서도 같은 보호 기능이 작동했다.
 
 ```text
 2026-12-17 14:21:14,631 [INFO] [MemoryWorker] Current Heap: 150MB

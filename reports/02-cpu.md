@@ -17,7 +17,7 @@ bash run-monitor.sh 512 30 false 40 0.1
 
 ### PID 17의 짧은 CPU 급등
 
-[프로세스 목록](../results/20261217T142220Z-JkmRSi/process.log)에서 통신 포트를 연 `agent-leak-app-arm64`의 PID가 17임을 확인했다. [monitor.sh](../monitor.sh)는 `top -b -d 0.1 -p 17`로 해당 PID만 0.1초 간격으로 파일에 기록했다. `-b`는 배치 출력, `-d`는 갱신 간격, `-p`는 대상 PID를 지정한다. 직전 측정 구간이 없는 첫 화면은 제외했다.
+[실행 기록](../results/20261217T142220Z-JkmRSi/run.txt)에서 포트 15034를 연 PID 17을 찾고 [프로세스 목록](../results/20261217T142220Z-JkmRSi/process.log)에서 `agent-leak-app-arm64`임을 확인했다. [monitor.sh](../monitor.sh)는 `top -b -d 0.1 -p 17`로 해당 PID만 0.1초 간격으로 파일에 기록했다. `-b`는 배치 출력, `-d`는 갱신 간격, `-p`는 대상 PID를 지정한다. 직전 측정 구간이 없는 첫 화면은 제외했다.
 
 [종료 직전 연속된 두 화면](../results/20261217T142220Z-JkmRSi/top.log#L2863-L2879)에서 시각과 프로세스 행을 발췌했다.
 
@@ -34,7 +34,7 @@ top - 14:22:54 up 10 min,  0 user,  load average: 0.01, 0.01, 0.00
 
 ### 종료를 지시한 주체
 
-[변경 전 콘솔](../results/20261217T142220Z-JkmRSi/console.log)에서 부하 상승과 종료 메시지가 이어진다.
+[변경 전 콘솔](../results/20261217T142220Z-JkmRSi/console.log#L40-L46)에서 부하 상승과 종료 메시지가 이어진다.
 
 ```text
 2026-12-17 14:22:50,856 [INFO] [CpuWorker] Current Load: 46.62%
@@ -54,7 +54,7 @@ Terminated
 
 ## 4. Workaround & Verification (조치 및 검증)
 
-부팅 경고를 근거로 `CPU_MAX_OCCUPY`를 100에서 30으로 낮췄다. [변경 후 앱 로그](../results/20261217T142254Z-fKGzD7/app.log)에는 부하를 낮추기 시작했다는 기록이 남았다.
+부팅 경고를 근거로 `CPU_MAX_OCCUPY`를 100에서 30으로 낮췄다. [변경 후 앱 로그](../results/20261217T142254Z-fKGzD7/app.log#L40-L44)에는 부하를 낮추기 시작했다는 기록이 남았다.
 
 ```text
 2026-12-17 14:23:12,585 [INFO] [CpuWorker] Peak reached (30.00%). Starting cooldown...
@@ -66,7 +66,7 @@ Terminated
 |---|---|---|
 | CPU 설정 | 100% | 30% |
 | 앱의 동작 | 55.26% 표시 후 보호 종료 | 30.00% 도달 후 부하 감소 |
-| PID 17의 0.1초 구간 최고치 | [60.0%](../results/20261217T142220Z-JkmRSi/top.log#L2879) | [36.4%](../results/20261217T142254Z-fKGzD7/top.log) |
+| PID 17의 0.1초 구간 최고치 | [60.0%](../results/20261217T142220Z-JkmRSi/top.log#L2879) | [36.4%](../results/20261217T142254Z-fKGzD7/top.log#L2708) |
 | 생존 시간 | [33.571초](../results/20261217T142220Z-JkmRSi/run.txt) | [최소 40초](../results/20261217T142254Z-fKGzD7/run.txt) |
 | 종료 주체 | 앱 Watchdog | 관찰을 끝낸 실험 스크립트 |
 

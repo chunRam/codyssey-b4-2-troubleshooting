@@ -24,7 +24,7 @@ UID          PID    PPID  C STIME TTY          TIME CMD
 ubuntu        17      15 33 14:22 pts/0    00:00:00 ./agent-leak-app-arm64
 ```
 
-[스레드별 기록](../results/20261217T142203Z-lcxRvC/threads.log)의 마지막 표본이다. `ps -L -p 17 -o pid,tid,stat,time,wchan:24,comm`에서 `-L`은 개별 스레드를 표시하고 `WCHAN`은 커널에서 대기 중인 위치를 보여 준다.
+[스레드별 기록](../results/20261217T142203Z-lcxRvC/threads.log#L207-L211)의 마지막 표본이다. `ps -L -p 17 -o pid,tid,stat,time,wchan:24,comm`에서 `-L`은 개별 스레드를 표시하고 `WCHAN`은 커널에서 대기 중인 위치를 보여 준다.
 
 ```text
 2026-12-17T14:22:48.443Z
@@ -74,7 +74,7 @@ ubuntu        17      15 33 14:22 pts/0    00:00:00 ./agent-leak-app-arm64
 | 항목 | 변경 전 · 켬 | 변경 후 · 끔 |
 |---|---|---|
 | 약 9초 이후 | 두 작업이 서로 대기 | CPU와 메모리 작업이 계속 진행 |
-| 마지막 앱 로그 | [14:22:12.931 · 공유 메모리 대기](../results/20261217T142203Z-lcxRvC/app.log) | [14:23:33.598 · CPU 부하 기록](../results/20261217T142249Z-7UhPAy/app.log) |
+| 마지막 앱 로그 | [14:22:12.931 · 공유 메모리 대기](../results/20261217T142203Z-lcxRvC/app.log#L7-L15) | [14:23:33.598 · CPU 부하 기록](../results/20261217T142249Z-7UhPAy/app.log#L54-L59) |
 | 마지막 관제 RSS | [16.78 MiB](../results/20261217T142203Z-lcxRvC/monitor.csv) | [366.97 MiB](../results/20261217T142249Z-7UhPAy/monitor.csv) |
 | 관찰 종료 | [45초 후 스크립트가 중단](../results/20261217T142203Z-lcxRvC/run.txt) | [45초 후 스크립트가 중단](../results/20261217T142249Z-7UhPAy/run.txt) |
 
