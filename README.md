@@ -78,11 +78,11 @@ Ubuntu 24.04 ARM64에서 교육용 `agent-leak-app`을 장애별로 두 번씩 �
 
 ### 4-1. Docker와 과제 ZIP 확인
 
-OrbStack이나 Docker Desktop을 실행하세요. [1절](#1-새-imac에서-바로-시연하기)에서 복제한 폴더 안에서 아래 명령을 실행합니다. 과제 ZIP이 이미 프로젝트 폴더에 있으면 복사 명령은 건너뛰세요.
+OrbStack이나 Docker Desktop을 실행하세요. [1절](#1-새-imac에서-바로-시연하기)에서 복제한 폴더 안에서 아래 명령을 실행합니다. [과제 ZIP](agent-app-leak.zip)은 저장소를 복제할 때 함께 받습니다. 이전에 복제했다면 `git pull --ff-only`로 갱신하세요.
 
 ```bash
 docker info --format '{{.ServerVersion}} {{.Architecture}}'
-cp -n "$HOME/Downloads/agent-app-leak.zip" .
+unzip -t agent-app-leak.zip
 uname -m
 unzip -Z1 agent-app-leak.zip
 ```
@@ -658,7 +658,7 @@ unset mem64 mem128 cpu100 cpu30 lock_on lock_off before after d f
 unset -f run_case cpu_peak 2>/dev/null || true
 ```
 
-실습을 마치면 `unset AGENT_TEST_KEY`로 현재 터미널의 키를 해제하세요. 공개본의 [제외 규칙](.gitignore)은 ZIP, 키 파일, 새 결과 폴더를 커밋 대상에서 제외합니다.
+실습을 마치면 `unset AGENT_TEST_KEY`로 현재 터미널의 키를 해제하세요. 공개본의 [제외 규칙](.gitignore)은 과제 ZIP 외의 ZIP 파일, 키 파일, 새 결과 폴더를 커밋 대상에서 제외합니다.
 
 <a name="evidence"></a>
 
