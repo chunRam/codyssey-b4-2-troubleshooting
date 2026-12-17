@@ -2,13 +2,15 @@
 
 ## 1. Description (현상 설명)
 
-2026년 12월 17일 14:22:20 UTC에 Ubuntu 24.04 ARM64 컨테이너에서 `agent-leak-app-arm64`를 실행했다. `CPU_MAX_OCCUPY=100`일 때 앱이 표시한 부하가 5.00%에서 55.26%로 올라갔다. **시작 33.571초 후 Watchdog이 종료 신호를 보냈다.** 같은 시각 Linux에서 해당 프로세스의 짧은 CPU 급등도 관측했다.
+2026년 12월 17일 14:22:20 UTC에 Ubuntu 24.04 ARM64 컨테이너에서 `agent-leak-app-arm64`를 실행했다. `CPU_MAX_OCCUPY=100`일 때 앱이 표시한 부하가 5.00%에서 55.26%로 올라갔다. **Watchdog이 SIGTERM을 보냈고, 앱은 실행 시작 33.571초 만에 종료됐다.** 같은 시각 Linux에서 해당 프로세스의 짧은 CPU 급등도 관측했다.
 
 ## 2. Evidence & Logs (증거 자료)
 
 ### 재현 방법
 
-Docker와 제공된 `agent-app-leak.zip`을 준비하고 [실습 키 설정](../README.md)을 마친 뒤 저장소 최상위에서 [실행 스크립트](../run-monitor.sh)를 차례로 실행한다. 메모리 512MB, 멀티스레드 끔, 관찰 제한 40초, `top` 간격 0.1초를 고정했다.
+**저장 기록 확인** — [프로젝트 폴더](../README.md#replay)에서 `bash replay.sh 2`을 실행하면 아래 두 조건의 로그를 볼 수 있다. 이때 앱을 새로 실행할 필요가 없다.
+
+**새 부하 실험** — Docker와 제공된 `agent-app-leak.zip`을 준비하고 [실습 키 설정](../README.md#key)을 마친 뒤 저장소 최상위에서 [실행 스크립트](../run-monitor.sh)를 차례로 실행한다. 메모리 512MB, 멀티스레드 끔, 관찰 제한 40초, `top` 간격 0.1초를 고정했다.
 
 ```bash
 bash run-monitor.sh 512 100 false 40 0.1

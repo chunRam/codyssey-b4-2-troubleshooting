@@ -8,7 +8,9 @@
 
 ### 재현 방법
 
-Docker와 제공된 `agent-app-leak.zip`을 준비하고 [실습 키 설정](../README.md)을 마친 뒤 저장소 최상위에서 [실행 스크립트](../run-monitor.sh)를 차례로 실행한다. 메모리 512MB, CPU 설정 30%, 관찰 시간 45초를 고정하고 멀티스레드 설정만 바꿨다.
+**저장 기록 확인** — [프로젝트 폴더](../README.md#replay)에서 `bash replay.sh 3`을 실행하면 아래 두 조건의 로그를 볼 수 있다. 이때 앱을 새로 실행할 필요가 없다.
+
+**새 부하 실험** — Docker와 제공된 `agent-app-leak.zip`을 준비하고 [실습 키 설정](../README.md#key)을 마친 뒤 저장소 최상위에서 [실행 스크립트](../run-monitor.sh)를 차례로 실행한다. 메모리 512MB, CPU 설정 30%, 관찰 시간 45초를 고정하고 멀티스레드 설정만 바꿨다.
 
 ```bash
 bash run-monitor.sh 512 30 true 45
