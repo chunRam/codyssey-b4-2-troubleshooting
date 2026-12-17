@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Run from macOS. Stream only the ARM64 executable into a temporary Linux container.
+# Run from macOS. Stream the matching executable into a temporary Linux container.
 set -euo pipefail
 : "${AGENT_TEST_KEY:?Set AGENT_TEST_KEY before running}"
 export AGENT_TEST_KEY
 cd "$(dirname "$0")"
-unzip -p agent-app-leak.zip agent-leak-app-arm64 |
-docker run --rm -i -e AGENT_TEST_KEY --platform linux/arm64 --network none --user 1000:1000 \
+source ./platform.sh
+unzip -p agent-app-leak.zip "$binary" |
+docker run --rm -i -e AGENT_TEST_KEY --platform "$platform" -e AGENT_BIN="$binary" --network none --user 1000:1000 \
   --cpus 1 --memory 1g --memory-swap 1g --pids-limit 64 \
   --cap-drop ALL --security-opt no-new-privileges --read-only \
   --tmpfs /tmp:rw,exec,nosuid,nodev,size=256m ubuntu:24.04 bash -ceu '
@@ -17,16 +18,16 @@ docker run --rm -i -e AGENT_TEST_KEY --platform linux/arm64 --network none --use
   mkdir -p "$AGENT_UPLOAD_DIR" "$AGENT_KEY_PATH" "$AGENT_LOG_DIR"
   cd "$AGENT_HOME"
   printf "%s" "$AGENT_TEST_KEY" > "$AGENT_KEY_PATH/secret.key"
-    unset AGENT_TEST_KEY
-  cat > agent-leak-app-arm64
-  chmod 700 agent-leak-app-arm64
+  unset AGENT_TEST_KEY
+  cat > "$AGENT_BIN"
+  chmod 700 "$AGENT_BIN"
   date -u
   uname -sm
   id
   echo "MEMORY_LIMIT=$MEMORY_LIMIT CPU_MAX_OCCUPY=$CPU_MAX_OCCUPY MULTI_THREAD_ENABLE=$MULTI_THREAD_ENABLE"
   echo "write test" > "$AGENT_LOG_DIR/.probe"
   echo "Log directory writable"
-  timeout -k 2s 25s ./agent-leak-app-arm64 > console.log 2>&1 &
+  timeout -k 2s 25s ./"$AGENT_BIN" > console.log 2>&1 &
   runner=$!
   port=$(printf "%04X" "$AGENT_PORT")
   result=1

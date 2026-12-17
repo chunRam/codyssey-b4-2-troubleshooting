@@ -2,25 +2,22 @@
 
 [Codyssey](https://github.com/chunRam/codyssey) / AI·SW 기초 / Linux와 OS
 
-## 1. 과제를 진행한 Mac에서 바로 시연하기
+## 1. 새 iMac에서 바로 시연하기
 
-VS Code에서 **터미널 → 새 터미널**을 선택하고 평소 쓰는 zsh에서 아래 두 줄을 실행하세요. 기존 과제 폴더에 저장된 메모리 누수, CPU 과점유, 교착상태 실험 결과가 차례로 표시됩니다.
+터미널에서 작업할 위치를 열고 아래 세 줄을 실행하세요. 이미 복제했다면 저장소 폴더에서 마지막 줄만 실행합니다.
 
 ```bash
-cd ~/Downloads/B4-1/B4-2
-bash 동료평가/시연.sh all
+git clone https://github.com/chunRam/codyssey-b4-2-troubleshooting.git B4-2
+cd B4-2
+bash replay.sh all
 ```
 
-화면에 `B4-2 | 저장된 실험 기록 재생`이 뜨면 시작입니다. 이 방식은 Docker가 꺼져 있어도 됩니다. 한 장애씩 설명할 때는 [10절 시연 순서와 발표 예시](#replay)를 여세요.
-
-**같은 Mac에서 직접 재현하려면** OrbStack을 켜고 위 폴더에서 `bash check-boot.sh`를 실행하세요. `Agent READY`를 확인한 뒤 [5-2절의 장애별 명령](#live)을 한 줄씩 실행합니다.
-
-> **기존 과제 폴더에서는 키를 입력하지 않습니다.** ZIP과 실행 스크립트가 준비돼 있습니다. 스크립트가 컨테이너 안에서 실습 키 파일을 만듭니다. 저장소 복제, ZIP 복사, 셸 전환, `read`와 `export`를 모두 건너뛰세요. 명령 앞의 `bash`는 해당 파일만 Bash로 실행합니다.
+저장된 실험 6회의 로그를 읽어 메모리 누수, CPU 과점유, 교착상태를 차례로 보여 줍니다. 재생에는 Docker, 과제 ZIP, 키가 필요 없습니다. **새 실험을 실행하려면 [4절](#setup)부터 진행하세요.**
 
 | 시연 목적 | 어디서 시작할까 | 예상 시간 |
 | --- | --- | --- |
 | 동료평가에서 세 장애의 증거를 한 건씩 설명 | [저장 기록 재생](#replay) | 설명 포함 3~5분 |
-| 직접 설정을 바꾸면서 여섯 번 실행 | [기존 폴더 확인](#setup) → [부팅](#boot) → [실시간 시연](#live) | 설명 포함 7~10분 |
+| 직접 설정을 바꾸면서 여섯 번 실행 | [새 실험 준비](#setup) → [부팅](#boot) → [실시간 시연](#live) | 설명 포함 7~10분 |
 | 새 로그에서 수치를 추출하고 원인을 분석 | [결과 경로 연결](#helper) → [메모리](#memory) · [CPU](#cpu) · [교착상태](#deadlock) | 원하는 장애만 선택 |
 | 다른 컴퓨터에서 GitHub 제출본을 처음 실행 | [새로 복제한 경우의 준비](#clone) | 설치 환경에 따라 다름 |
 
@@ -46,15 +43,7 @@ Ubuntu 24.04 ARM64에서 교육용 `agent-leak-app`을 장애별로 두 번씩 �
 
 ## 3. 프로젝트 폴더와 파일
 
-Mac의 원본 폴더는 `~/Downloads/B4-1/B4-2`입니다. GitHub 제출본의 보고서는 `reports/`, Mac 원본에서는 `보고서/`에 있습니다. 아래 링크는 GitHub 제출본을 기준으로 합니다.
-
-**Mac 원본에서만 사용하는 동료평가 자료**
-
-| 파일 | 사용 방법 |
-| --- | --- |
-| `동료평가/시연.sh` | 번호 1·2·3 또는 `all`로 저장한 실험 기록을 읽습니다. |
-| `동료평가/01_시연순서표.md` | 발표 순서와 각 장애에서 짚을 로그를 확인합니다. |
-| `동료평가/02_문항별답변.md` | 동료평가 20문항에 대한 짧은 답변을 연습합니다. |
+[replay.sh](replay.sh)는 저장된 실험을 재생합니다. `bash replay.sh 1`은 메모리, `2`는 CPU, `3`은 교착상태를 표시합니다.
 
 **실행 스크립트와 제출 자료**
 
@@ -70,7 +59,7 @@ Mac의 원본 폴더는 `~/Downloads/B4-1/B4-2`입니다. GitHub 제출본의 �
 <summary><strong>한 번 실행하면 생기는 파일 7개와 읽는 순서</strong></summary>
 
 1. `run.txt`에서 설정과 시작 시각, 대상 `pid`, 관찰 제한 여부, 종료 코드를 봅니다.
-2. `process.log`에서 해당 PID의 명령이 `./agent-leak-app-arm64`인지 확인합니다.
+2. `process.log`에서 해당 PID의 명령이 선택한 실행 파일과 일치하는지 확인합니다.
 3. `monitor.csv`에서 경과 시간별 RSS와 CPU 변화를 찾습니다.
 4. `top.log`에서 짧은 CPU 급등을 확인합니다.
 5. `threads.log`에서 스레드별 누적 CPU 시간과 대기 위치를 봅니다.
@@ -83,75 +72,32 @@ Mac의 원본 폴더는 `~/Downloads/B4-1/B4-2`입니다. GitHub 제출본의 �
 
 <a name="setup"></a>
 
-## 4. Mac에서 시연 전 준비
-
-### 4-1. 기존 과제 폴더 확인
-
-VS Code의 **파일 → 폴더 열기**에서 `Downloads → B4-1 → B4-2`를 선택하세요. **터미널 → 새 터미널**을 열고 다음 블록을 실행합니다. macOS 터미널 앱에서도 같습니다.
-
-```bash
-cd ~/Downloads/B4-1/B4-2
-pwd
-ls -l check-boot.sh run-monitor.sh monitor.sh agent-app-leak.zip 동료평가/시연.sh
-```
-
-`pwd` 출력이 `/Downloads/B4-1/B4-2`로 끝나고 다섯 파일이 보이면 올바른 폴더입니다. 프롬프트가 `(base) … B4-2 %`여도 그대로 진행하세요. 복사할 때 프롬프트나 줄 끝에 역슬래시를 붙이지 마세요.
-
-- **저장한 결과로 발표할 때**는 [10절](#replay)로 이동합니다. Docker와 키는 필요 없습니다.
-- **직접 실행할 때**는 아래 4-2절을 확인한 뒤 [5절](#boot)로 이동합니다. 새 터미널을 열었다면 `cd ~/Downloads/B4-1/B4-2`를 다시 실행하세요.
-
-### 4-2. 실시간 재현에 필요한 OrbStack 확인
-
-응용 프로그램에서 **OrbStack**을 열고 Docker가 시작될 때까지 기다립니다. 아래 명령으로 Docker 연결과 Ubuntu 이미지의 종류를 확인합니다.
-
-```bash
-docker context show
-docker info --format '{{.ServerVersion}} {{.Architecture}}'
-docker image inspect ubuntu:24.04 --format '{{.Architecture}}'
-```
-
-이 Mac에서는 `orbstack`, `28.5.2 aarch64`, `arm64`가 차례로 표시됐습니다. 버전은 달라도 됩니다. 이미지가 없으면 인터넷에 연결해 `docker pull --platform linux/arm64 ubuntu:24.04`를 실행하세요.
-
-실험마다 일반 사용자 UID 1000, CPU 1개, 메모리 1 GiB로 컨테이너를 만듭니다. 앱은 컨테이너 내부 포트 15034를 사용합니다. 외부 네트워크는 차단하며 Mac의 포트를 열 필요가 없습니다.
+## 4. 새 실험 준비
 
 <a name="clone"></a>
+
+### 4-1. Docker와 과제 ZIP 확인
+
+OrbStack이나 Docker Desktop을 실행하세요. [1절](#1-새-imac에서-바로-시연하기)에서 복제한 폴더 안에서 아래 명령을 실행합니다. 과제 ZIP이 이미 프로젝트 폴더에 있으면 복사 명령은 건너뛰세요.
+
+```bash
+docker info --format '{{.ServerVersion}} {{.Architecture}}'
+cp -n "$HOME/Downloads/agent-app-leak.zip" .
+uname -m
+unzip -Z1 agent-app-leak.zip
+```
+
+[플랫폼 선택 스크립트](platform.sh)가 Apple Silicon(`arm64`)에서는 `agent-leak-app-arm64`, Intel(`x86_64`)에서는 `agent-leak-app-x86`을 선택합니다. 처음 실행할 때 Ubuntu 24.04 이미지 다운로드에 인터넷 연결이 필요할 수 있습니다. 실험 컨테이너는 CPU 1개, 메모리 1 GiB를 사용하며 네트워크를 차단합니다.
+
 <a name="key"></a>
 
-<details>
-<summary><strong>다른 환경에서 GitHub 제출본을 새로 받은 경우에만 펼치기</strong></summary>
+### 4-2. 실습 키 설정
 
-GitHub 공개본에는 교육용 앱, 실습 키, Mac의 `동료평가/` 폴더가 없습니다. 이 안내는 Apple Silicon Mac과 ARM64용 과제 파일을 기준으로 합니다. 원본 폴더와 별도 위치에 복제합니다.
-
-```bash
-cd "$HOME/Downloads"
-git clone https://github.com/chunRam/codyssey-b4-2-troubleshooting.git
-cd codyssey-b4-2-troubleshooting
-```
-
-이미 복제했다면 해당 폴더로 이동하세요. 저장된 로그만 확인한다면 [10절의 원본 로그 조회 명령](#replay)을 사용하세요.
-
-직접 실행하려면 4-2절의 Docker 확인을 마친 뒤 과제 ZIP을 README 옆에 둡니다. ZIP이 다운로드 폴더에 있다면 다음 명령으로 복사하고 내부 실행 파일명을 확인합니다.
+아래 한 줄을 실행한 뒤 과제에서 받은 키를 입력하고 Enter를 누르세요. 입력 내용은 표시되지 않습니다. 새 터미널에서는 다시 설정하세요.
 
 ```bash
-cp -n "$HOME/Downloads/agent-app-leak.zip" .
-unzip -Z1 agent-app-leak.zip | grep -x 'agent-leak-app-arm64'
+printf '실습 키 입력  ' && read -rs AGENT_TEST_KEY && export AGENT_TEST_KEY && echo
 ```
-
-`agent-leak-app-arm64`가 보이면 아래 한 줄을 실행하세요. zsh와 Bash에서 모두 사용할 수 있습니다. 안내가 뜨면 과제 테스트 키를 입력하고 Enter를 누릅니다. 입력 중에는 글자가 표시되지 않습니다.
-
-```bash
-printf '실습 키 입력  ' && read -rs AGENT_TEST_KEY
-```
-
-입력 후 같은 터미널에서 다음 블록을 실행하고 [5절](#boot)로 이동하세요. 터미널을 새로 열었다면 공개본 폴더로 이동해 키를 다시 설정해야 합니다.
-
-```bash
-echo
-export AGENT_TEST_KEY
-test -n "$AGENT_TEST_KEY" && echo "실습 키 입력 완료"
-```
-
-</details>
 
 <a name="boot"></a>
 
@@ -159,7 +105,7 @@ test -n "$AGENT_TEST_KEY" && echo "실습 키 입력 완료"
 
 ### 5-1. 앱이 실행될 수 있는지 확인
 
-기존 Mac에서는 `~/Downloads/B4-1/B4-2`에서 아래 한 줄만 실행합니다. `read: -p: no coprocess`가 떴던 터미널에서도 그대로 실행할 수 있습니다.
+[4절](#setup)을 마친 터미널에서 실행하세요.
 
 ```bash
 bash check-boot.sh
@@ -219,7 +165,7 @@ VS Code 왼쪽 탐색기에서 `results`를 펼치고 방금 출력된 폴더를
 ls -td results/20*/ | head -n 6
 ```
 
-`동료평가/시연.sh`는 처음 저장한 6회 기록을 읽습니다. 방금 실행한 결과는 반드시 `Output:`에 표시된 폴더에서 확인하세요.
+`replay.sh`는 처음 저장한 6회 기록을 읽습니다. 방금 실행한 결과는 반드시 `Output:`에 표시된 폴더에서 확인하세요.
 
 <a name="helper"></a>
 
@@ -548,7 +494,7 @@ done
 
 ## 9. monitor.sh는 어떻게 측정할까?
 
-[실행 스크립트 51~73행](run-monitor.sh#L51-L73)은 Linux의 `/proc/net/tcp`에서 포트 15034를 수신하는 소켓 번호(inode)를 찾습니다. 각 프로세스가 연 파일 목록 `/proc/<PID>/fd`에서 같은 소켓을 가진 PID를 찾아 [monitor.sh](monitor.sh)에 넘깁니다.
+[실행 스크립트](run-monitor.sh)은 Linux의 `/proc/net/tcp`에서 포트 15034를 수신하는 소켓 번호(inode)를 찾습니다. 각 프로세스가 연 파일 목록 `/proc/<PID>/fd`에서 같은 소켓을 가진 PID를 찾아 [monitor.sh](monitor.sh)에 넘깁니다.
 
 아래 명령은 **컨테이너 안에서 스크립트가 자동으로 실행**합니다. Mac 터미널에서 별도로 입력할 필요가 없습니다.
 
@@ -560,31 +506,31 @@ done
 | 짧은 CPU 급등 | `top -b -w 160 -d 0.1 -p "$pid"` | `-b`는 파일 기록용, `-w`는 출력 너비, `-d`는 갱신 간격, `-p`는 대상 PID. 기본 실험은 1초 간격 |
 | 스레드 | `ps -L -p "$pid" -o pid,tid,stat,time,wchan:24,comm` | `-L`로 스레드별 출력. `TIME`은 누적 CPU 시간, `WCHAN`은 커널 대기 위치. 어느 잠금인지 앱 로그로 확인 |
 
-[관제표 작성 코드](monitor.sh#L14-L36)와 [실행 종료 처리](run-monitor.sh#L75-L90)를 함께 보세요. CPU 실험에서 약 1초 간격의 [관제표](results/20261217T142220Z-JkmRSi/monitor.csv) 최고치는 4.95%였습니다. 마지막 표본이 14:22:53.433이라 다음 초의 60.0% 급등을 놓쳤습니다. 짧은 급등은 `top.log`에서 따로 확인한 이유입니다.
+[관제표 작성 코드](monitor.sh#L14-L36)와 [실행 종료 처리](run-monitor.sh)를 함께 보세요. CPU 실험에서 약 1초 간격의 [관제표](results/20261217T142220Z-JkmRSi/monitor.csv) 최고치는 4.95%였습니다. 마지막 표본이 14:22:53.433이라 다음 초의 60.0% 급등을 놓쳤습니다. 짧은 급등은 `top.log`에서 따로 확인한 이유입니다.
 
 <a name="replay"></a>
 
 ## 10. 저장된 기록으로 3~5분 시연하기
 
-기존 Mac에서는 **OrbStack을 켜지 않아도 됩니다.** 터미널에서 `cd ~/Downloads/B4-1/B4-2`를 실행하세요. 먼저 저장된 실험 결과라고 소개한 뒤 아래 순서로 진행합니다.
+저장소 폴더에서 아래 명령을 실행하세요. Docker는 필요 없습니다.
 
 | 순서 | Mac에서 실행할 명령 | 화면에서 짚을 곳 |
 | --- | --- | --- |
-| ① 메모리 | `bash 동료평가/시연.sh 1` | RSS 증가 → 두 번의 한도 초과 → 8.256초와 17.319초 |
-| ② CPU | `bash 동료평가/시연.sh 2` | 0.0% → 60.0% 급등 → Watchdog → 30%에서 부하 감소 |
-| ③ 교착상태 | `bash 동료평가/시연.sh 3` | 두 잠금의 순서 → 10초와 44초의 같은 PID → 변경 후 새 작업 |
+| ① 메모리 | `bash replay.sh 1` | RSS 증가 → 두 번의 한도 초과 → 두 실행의 시작과 종료 시각 |
+| ② CPU | `bash replay.sh 2` | 0.0% → 60.0% 급등 → Watchdog → 30%에서 부하 감소 |
+| ③ 교착상태 | `bash replay.sh 3` | 두 잠금의 순서 → 10초와 44초의 같은 PID → 변경 후 새 작업 |
 | ④ 보고서 | [13절 보고서 목록](#evidence) | 보고서의 2절에서 증거를, 4절에서 변경 전후 표를 보여 줍니다. |
 
-세 결과를 한 번에 보려면 `bash 동료평가/시연.sh all`을 사용하세요. `1`·`2`·`3`은 장애 종류를 고르는 번호입니다. 각 명령 한 번으로 해당 장애의 변경 전후가 모두 표시됩니다.
+세 결과를 한 번에 보려면 `bash replay.sh all`을 사용하세요. `1`·`2`·`3`은 장애 종류를 고르는 번호입니다. 각 명령 한 번으로 해당 장애의 변경 전후가 모두 표시됩니다.
 
-아래 각 항목의 **첫 번째 명령은 Mac 원본 전용**입니다. 원본 로그를 직접 조회하거나 GitHub에서 새로 받은 폴더를 사용할 때는 접힌 블록을 펼치세요. 웹에서만 발표할 때는 [2절 표](#results)의 증거 링크를 이용하세요.
+각 항목의 접힌 블록에는 원본 로그 조회 명령이 있습니다. 웹에서는 [2절 표](#results)의 증거 링크를 이용하세요.
 
 > **시작** “지금부터 여섯 번 실행해 저장한 기록을 보여 드리겠습니다. 먼저 앱이 꺼졌는지 확인하고, 살아 있다면 작업도 계속되는지 살펴보겠습니다.”
 
 ### 10-1. 메모리 · RSS와 종료 시각 짚기
 
 ```bash
-bash 동료평가/시연.sh 1
+bash replay.sh 1
 ```
 
 <details>
@@ -608,7 +554,7 @@ done
 ### 10-2. CPU · 0.0%에서 60.0%로 뛴 순간과 종료 주체 짚기
 
 ```bash
-bash 동료평가/시연.sh 2
+bash replay.sh 2
 ```
 
 <details>
@@ -632,7 +578,7 @@ cat "$before/run.txt" "$after/run.txt"
 ### 10-3. 교착상태 · 잠금 네 줄과 마지막 작업 시각 짚기
 
 ```bash
-bash 동료평가/시연.sh 3
+bash replay.sh 3
 ```
 
 <details>
@@ -666,11 +612,12 @@ tail -n 3 "$after/app.log"
 
 | 증상 | 확인할 것과 해결 방법 |
 | --- | --- |
-| `read: -p: no coprocess` | zsh에서 Bash용 `read -p`를 실행한 경우입니다. 입력 대기 표시(`>`)가 남았다면 Control + C를 누르세요. 기존 Mac에서는 `cd ~/Downloads/B4-1/B4-2` 후 키 입력 없이 `bash check-boot.sh`를 실행하세요. |
-| `동료평가/시연.sh: No such file or directory` | `pwd`로 확인한 뒤 `cd ~/Downloads/B4-1/B4-2`로 돌아옵니다. 공개본에서 시연하려면 [10절](#replay)의 원본 조회 블록을 사용하세요. |
-| `AGENT_TEST_KEY`를 설정하라는 오류 | 공개본 스크립트를 실행했을 수 있습니다. 원본 Mac에서는 [4-1절](#setup)로 돌아가세요. 공개본에서는 [새로 받은 경우](#key)를 펼쳐 키를 설정합니다. |
+| `read: -p: no coprocess` 또는 키 설정 오류 | [4-2절](#key)의 명령을 같은 터미널에서 실행하세요. |
+| `replay.sh: No such file or directory` | 저장소 폴더인지 확인하고 이전 버전이라면 `git pull --ff-only`로 갱신하세요. |
+
 | `Cannot connect to the Docker daemon` | OrbStack을 열고 `docker context ls`로 현재 환경을 확인합니다. `docker info`에 서버 정보가 나오면 다시 실행합니다. 저장 기록은 Docker 없이 바로 시연할 수 있습니다. |
-| `filename not matched` 또는 `Exec format error` | `unzip -Z1 agent-app-leak.zip`에 `agent-leak-app-arm64`가 있는지, `uname -m`이 `arm64`인지 확인합니다. |
+| `filename not matched` 또는 `Exec format error` | [4-1절](#clone)에서 CPU와 ZIP에 든 실행 파일을 대조하세요. |
+
 | `run_case: command not found` 또는 `cpu_peak: command not found` | [5-3절](#helper) 또는 [7-2절](#cpu)의 함수 블록을 같은 터미널에서 실행합니다. 단순 재현은 [5-2절](#live)의 명령만으로 가능합니다. |
 
 | `Monitoring PID …` 뒤에 출력이 멈춤 | 최대 관찰 시간과 결과 회수 시간을 기다립니다. 실행 중에는 Mac의 결과 폴더가 비어 있을 수 있습니다. |
@@ -702,7 +649,7 @@ done
 
 ## 12. 실습 종료와 정리
 
-**원본 Mac에서는 마지막 실행이 끝나면 그대로 마쳐도 됩니다.** 실시간 실험용 컨테이너는 `--rm`으로 자동 삭제되고 결과 파일은 `results/`에 남습니다. 저장 기록 재생은 파일을 바꾸지 않습니다. Mac 원본 폴더에서 Git 명령을 실행할 필요가 없습니다.
+실험 컨테이너는 자동 삭제되고 결과 파일은 `results/`에 남습니다. 저장 기록 재생은 파일을 바꾸지 않습니다.
 
 같은 터미널을 계속 사용하면서 5-3절의 함수와 경로 변수만 지우려면 아래 명령을 사용하세요.
 
@@ -711,7 +658,7 @@ unset mem64 mem128 cpu100 cpu30 lock_on lock_off before after d f
 unset -f run_case cpu_peak 2>/dev/null || true
 ```
 
-**GitHub에서 새로 받은 폴더에서 직접 키를 입력한 경우에만** `unset AGENT_TEST_KEY`로 현재 터미널의 키를 해제하세요. 공개본의 [제외 규칙](.gitignore)은 ZIP, 키 파일, 새 결과 폴더를 커밋 대상에서 제외합니다.
+실습을 마치면 `unset AGENT_TEST_KEY`로 현재 터미널의 키를 해제하세요. 공개본의 [제외 규칙](.gitignore)은 ZIP, 키 파일, 새 결과 폴더를 커밋 대상에서 제외합니다.
 
 <a name="evidence"></a>
 

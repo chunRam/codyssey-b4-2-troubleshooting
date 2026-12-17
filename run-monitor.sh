@@ -4,6 +4,7 @@ set -euo pipefail
 : "${AGENT_TEST_KEY:?Set AGENT_TEST_KEY before running}"
 export AGENT_TEST_KEY
 cd "$(dirname "$0")"
+source ./platform.sh
 mem=${1:-512}
 cpu=${2:-100}
 threads=${3:-false}
@@ -17,8 +18,8 @@ top_interval=${5:-1}
 mkdir -p results
 out=$(mktemp -d "results/$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")
 echo "Output: $out"
-unzip -p agent-app-leak.zip agent-leak-app-arm64 |
-docker run --rm -i -e AGENT_TEST_KEY --platform linux/arm64 --network none --user 1000:1000 \
+unzip -p agent-app-leak.zip "$binary" |
+docker run --rm -i -e AGENT_TEST_KEY --platform "$platform" -e AGENT_BIN="$binary" --network none --user 1000:1000 \
     --cpus 1 --memory 1g --memory-swap 1g --pids-limit 64 \
     --cap-drop ALL --security-opt no-new-privileges --read-only \
     --tmpfs /tmp:rw,exec,nosuid,nodev,size=256m \
@@ -33,8 +34,8 @@ docker run --rm -i -e AGENT_TEST_KEY --platform linux/arm64 --network none --use
     cd "$AGENT_HOME"
     printf "%s" "$AGENT_TEST_KEY" > "$AGENT_KEY_PATH/secret.key"
     unset AGENT_TEST_KEY
-    cat > agent-leak-app-arm64
-    chmod 700 agent-leak-app-arm64
+    cat > "$AGENT_BIN"
+    chmod 700 "$AGENT_BIN"
     {
         echo "MEMORY_LIMIT=$MEMORY_LIMIT CPU_MAX_OCCUPY=$CPU_MAX_OCCUPY MULTI_THREAD_ENABLE=$MULTI_THREAD_ENABLE"
         echo "window_s=$DURATION start=$(date -u +%FT%T.%3NZ)"
@@ -42,9 +43,9 @@ docker run --rm -i -e AGENT_TEST_KEY --platform linux/arm64 --network none --use
     } > /tmp/results/run.txt
     # A terminal lets the app flush its final message before a termination signal.
     if command -v script >/dev/null; then
-        script -qec ./agent-leak-app-arm64 /dev/null > /tmp/results/console.log 2>&1 &
+        script -qec "./$AGENT_BIN" /dev/null > /tmp/results/console.log 2>&1 &
     else
-        ./agent-leak-app-arm64 > /tmp/results/console.log 2>&1 &
+        ./"$AGENT_BIN" > /tmp/results/console.log 2>&1 &
     fi
     launcher=$!
     cd /tmp/results
