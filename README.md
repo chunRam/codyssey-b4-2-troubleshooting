@@ -2,6 +2,23 @@
 
 [Codyssey](https://github.com/chunRam/codyssey) / AI·SW 기초 / Linux와 OS
 
+## 장애 분석과 운영 대응 · 평가 문항별 근거
+
+| 문항 | 확인할 자료 |
+|---|---|
+| 15. 교착상태 추적 | [작업별 보유·대기 관계와 호출 위치](reports/03-deadlock.md#q15) · [스택 원본 2회](results/20261217T225648Z-Cgk2Qg/stack.log) |
+| 16. 메모리 누수 조기 경보 | [측정 주기, 경보 조건, 알림 대상과 검증 결과](reports/04-operations.md#q16) |
+| 17. 가장 치명적인 장애 | [세 장애 비교와 교착상태 예방책](reports/04-operations.md#q17) |
+| 18. 동시 장애 | [메모리 고갈 범위에 따른 우선순위와 복구 절차](reports/04-operations.md#q18) |
+| 20. 회고 | [다음 실험에서 바꿀 점, 문서화, 자동화](reports/05-retrospective.md) |
+
+저장소 최상위에서 아래 두 명령을 실행하면 추가 실험에서 수집한 스택과 기존 메모리 실험의 경보 시점을 확인할 수 있습니다. Docker와 실습 키는 필요 없습니다. 경보는 저장 기록으로 계산하며 외부로 전송하지 않습니다.
+
+```bash
+cat results/20261217T225648Z-Cgk2Qg/stack.log
+python3 replay-alerts.py
+```
+
 ## 1. 새 iMac에서 바로 시연하기
 
 터미널에서 작업할 위치를 열고 아래 세 줄을 실행하세요. 이미 복제했다면 저장소 폴더에서 마지막 줄만 실행합니다.
@@ -52,11 +69,11 @@ Ubuntu 24.04 ARM64에서 교육용 `agent-leak-app`을 장애별로 두 번씩 �
 | [check-boot.sh](check-boot.sh) | 실행 계정, 환경변수, 키, 포트, 로그 권한, 실험 설정을 검사하고 부팅 후 종료 |
 | [run-monitor.sh](run-monitor.sh) | 새 컨테이너 생성, 앱 실행, PID 식별, 관제 시작, 결과 회수 |
 | [monitor.sh](monitor.sh) | Linux에서 해당 PID의 RSS, CPU 사용률, 스레드 상태를 기록 |
-| [reports/](reports/) | 장애 보고서 3건과 공통 이슈 템플릿 |
+| [reports/](reports/) | 장애 보고서 3건, 운영 대응, 회고와 공통 이슈 템플릿 |
 | [results/](results/) | 부팅 기록, 비교표, 실행별 결과 폴더 |
 
 <details>
-<summary><strong>한 번 실행하면 생기는 파일 7개와 읽는 순서</strong></summary>
+<summary><strong>기본 실행 결과 7개와 선택적 스택 기록</strong></summary>
 
 1. `run.txt`에서 설정과 시작 시각, 대상 `pid`, 관찰 제한 여부, 종료 코드를 봅니다.
 2. `process.log`에서 해당 PID의 명령이 선택한 실행 파일과 일치하는지 확인합니다.
@@ -65,6 +82,8 @@ Ubuntu 24.04 ARM64에서 교육용 `agent-leak-app`을 장애별로 두 번씩 �
 5. `threads.log`에서 스레드별 누적 CPU 시간과 대기 위치를 봅니다.
 6. `app.log`에서 힙, 부하, 잠금 획득과 대기 등 마지막 작업을 찾습니다.
 7. `console.log`에서 부팅 경고와 종료 직전 메시지를 봅니다. 앱 로그에 없는 종료 문구도 있습니다.
+
+`STACK_TOOL`을 지정한 교착상태 추가 실험에서는 `stack.log`에 스레드별 호출 위치도 저장합니다.
 
 같은 PID가 여러 실험에 나올 수 있습니다. 폴더 하나가 한 번의 실행이므로 다른 폴더의 PID와 시각을 섞지 마세요.
 

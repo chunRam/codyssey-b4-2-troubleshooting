@@ -56,6 +56,69 @@ ubuntu        17      15 33 14:22 pts/0    00:00:00 ./agent-leak-app-arm64
 2026-12-17 14:22:12,931 [INFO] [AgentWorker][Worker-Thread-2] WAITING for [Shared_Memory_A]... (Status: BLOCKED)
 ```
 
+<a name="q15"></a>
+
+### ④ 스택 추적과 잠금 로그로 확인한 순환 대기 (15번)
+
+**작업 1은 A를 잡고 B를 기다리고, 작업 2는 B를 잡고 A를 기다렸다.** 두 작업 모두 상대가 먼저 잠금을 풀어야 하므로 작업 1 → 작업 2 → 작업 1의 고리가 생겼다.
+
+기존 45초 비교 실험과 별도로 [20초간 다시 실행](../results/20261217T225648Z-Cgk2Qg/run.txt)했다. 2026년 12월 17일 UTC 기준으로 포트 15034를 연 [PID 17](../results/20261217T225648Z-Cgk2Qg/process.log)을 추적했다. 아래 시각과 스레드 번호는 모두 이 추가 실험에 속한다.
+
+1. [22:56:55.875 잠금 획득](../results/20261217T225648Z-Cgk2Qg/app.log#L8-L9)에서 `LOCK ACQUIRED`를 찾아 소유자를 적었다. A는 `Shared_Memory_A`, B는 `Socket_Pool_B`다.
+2. [22:56:57.890~891 대기](../results/20261217T225648Z-Cgk2Qg/app.log#L12-L15)에서 같은 스레드 이름의 `WAITING for`를 찾고, 요청한 자원의 소유자에게 화살표를 그렸다.
+3. `py-spy dump --pid 17`로 [22:57:00.879](../results/20261217T225648Z-Cgk2Qg/stack.log#L2-L21)와 [22:57:04.900](../results/20261217T225648Z-Cgk2Qg/stack.log#L22-L41)에 호출 스택을 수집했다. 두 번 다 다음 위치에 머물렀다.
+
+| 스레드 이름과 TID | 두 스택에서 관찰한 위치 | 로그로 확인한 대기 관계 |
+|---|---|---|
+| Worker-Thread-1 · 114 | `thread_1_logic (os_pbl.py:693)` | A 보유 → B 요청 → 작업 2 대기 |
+| Worker-Thread-2 · 115 | `thread_2_logic (os_pbl.py:712)` | B 보유 → A 요청 → 작업 1 대기 |
+| MainThread · 17 | `trigger_deadlock` → `join` → `_wait_for_tstate_lock` | 작업 종료를 기다림. A와 B 사이의 순환에는 참여하지 않음 |
+
+[첫 스택 원본](../results/20261217T225648Z-Cgk2Qg/stack.log)에서 각 스레드의 대기 위치를 발췌했다.
+
+```text
+Thread 17 (idle): "MainThread"
+    _wait_for_tstate_lock (threading.py:1116)
+    join (threading.py:1096)
+    trigger_deadlock (os_pbl.py:725)
+```
+
+```text
+Thread 114 (idle): "Worker-Thread-1"
+    thread_1_logic (os_pbl.py:693)
+```
+
+```text
+Thread 115 (idle): "Worker-Thread-2"
+    thread_2_logic (os_pbl.py:712)
+```
+
+[OS 스레드 기록](../results/20261217T225648Z-Cgk2Qg/threads.log#L47-L71)에서도 TID 17·114·115가 `futex_wait` 상태였다. 스택은 실행이 멈춘 **위치**를, 앱 로그는 **잠금의 소유자와 대기자**를 보여 준다. [추가 관제표](../results/20261217T225648Z-Cgk2Qg/monitor.csv#L11-L21)에서 첫 캡처 전후 RSS는 16.78에서 17.28 MiB로 변했다. 이 값을 기존 45초 실험의 고정 RSS와 섞지 않았다.
+
+<details>
+<summary>저장한 스택 열기와 같은 조건으로 다시 수집하는 방법</summary>
+
+저장소 최상위에서 `cat results/20261217T225648Z-Cgk2Qg/stack.log`로 두 스택을 바로 읽을 수 있다.
+
+새로 수집할 때는 [실습 준비](../README.md#key)를 마친 뒤 아래 명령을 실행한다. 실험한 환경은 Apple Silicon Mac, OrbStack, Ubuntu 24.04 ARM64다. Linux ARM64용 py-spy 0.4.4를 임시 폴더에 내려받아 해시를 검증하고 컨테이너에 읽기 전용으로 연결한다.
+
+```bash
+(
+  set -eu
+  tools_dir=$(mktemp -d)
+  python3 -m pip download --no-deps --only-binary=:all: --platform manylinux2014_aarch64 py-spy==0.4.4 -d "$tools_dir"
+  wheel=$(find "$tools_dir" -name '*.whl' -print -quit)
+  printf '%s  %s\n' a91503bfd625a8ebb304f02ebfe34dd8a5e9873043e6e39138d310840cec18cb "$wheel" | shasum -a 256 -c -
+  unzip -p "$wheel" '*/scripts/py-spy' > "$tools_dir/py-spy"
+  chmod 755 "$tools_dir/py-spy"
+  STACK_TOOL="$tools_dir/py-spy" bash run-monitor.sh 512 30 true 20
+)
+```
+
+[실행 스크립트](../run-monitor.sh)는 `STACK_TOOL`을 지정한 경우에만 관제 시작 약 12초 뒤와 첫 캡처가 끝난 4초 뒤에 스택을 저장한다. 실행할 때마다 출력된 `Output` 폴더에서 `app.log`와 `stack.log`를 함께 확인한다. 두 작업의 대기가 모두 기록됐는지 확인한 뒤 비교한다.
+
+</details>
+
 ## 3. Root Cause Analysis (원인 분석)
 
 | 작업 | 이미 잠근 자원 | 추가로 필요한 자원 | 잠금을 풀어야 하는 상대 |

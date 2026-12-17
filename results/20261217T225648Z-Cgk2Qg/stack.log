@@ -1,0 +1,41 @@
+py-spy 0.4.4
+utc=2026-12-17T22:57:00.879Z pid=17
+Process 17: ./agent-leak-app-arm64
+Python v3.10.12 (/tmp/agent/agent-leak-app-arm64)
+
+Thread 17 (idle): "MainThread"
+    _wait_for_tstate_lock (threading.py:1116)
+    join (threading.py:1096)
+    trigger_deadlock (os_pbl.py:725)
+    run_scenario (os_pbl.py:762)
+    <module> (os_pbl.py:845)
+Thread 114 (idle): "Worker-Thread-1"
+    thread_1_logic (os_pbl.py:693)
+    run (threading.py:953)
+    _bootstrap_inner (threading.py:1016)
+    _bootstrap (threading.py:973)
+Thread 115 (idle): "Worker-Thread-2"
+    thread_2_logic (os_pbl.py:712)
+    run (threading.py:953)
+    _bootstrap_inner (threading.py:1016)
+    _bootstrap (threading.py:973)
+utc=2026-12-17T22:57:04.900Z pid=17
+Process 17: ./agent-leak-app-arm64
+Python v3.10.12 (/tmp/agent/agent-leak-app-arm64)
+
+Thread 17 (idle): "MainThread"
+    _wait_for_tstate_lock (threading.py:1116)
+    join (threading.py:1096)
+    trigger_deadlock (os_pbl.py:725)
+    run_scenario (os_pbl.py:762)
+    <module> (os_pbl.py:845)
+Thread 114 (idle): "Worker-Thread-1"
+    thread_1_logic (os_pbl.py:693)
+    run (threading.py:953)
+    _bootstrap_inner (threading.py:1016)
+    _bootstrap (threading.py:973)
+Thread 115 (idle): "Worker-Thread-2"
+    thread_2_logic (os_pbl.py:712)
+    run (threading.py:953)
+    _bootstrap_inner (threading.py:1016)
+    _bootstrap (threading.py:973)
