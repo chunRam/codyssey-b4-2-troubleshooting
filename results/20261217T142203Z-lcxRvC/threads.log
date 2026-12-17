@@ -1,0 +1,211 @@
+2026-12-17T14:22:03.895Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:04.904Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:05.915Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:06.929Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:07.945Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:08.959Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:09.970Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:10.986Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17     113 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:12.002Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17     113 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:13.019Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:14.031Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:15.044Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:16.053Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:17.065Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:18.076Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:19.085Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:20.096Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:21.108Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:22.115Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:23.125Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:24.135Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:25.144Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:26.158Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:27.165Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:28.177Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:29.191Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:30.204Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:31.213Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:32.223Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:33.233Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:34.249Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:35.259Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:36.272Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:37.294Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:38.310Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:39.326Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:40.338Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:41.347Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:42.356Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:43.368Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:44.378Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:45.395Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:46.406Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:47.426Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-
+2026-12-17T14:22:48.443Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     112 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17     113 SNl+ 00:00:00 futex_wait               agent-leak-app-

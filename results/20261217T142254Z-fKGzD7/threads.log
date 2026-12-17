@@ -1,0 +1,192 @@
+2026-12-17T14:22:54.803Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:55.810Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:56.822Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:57.836Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SN+  00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:58.850Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:22:59.867Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:00.885Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:01.900Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:02.912Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:03.927Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:04.944Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:05.959Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:06.972Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:07.984Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:08.995Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:10.004Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:11.016Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:12.027Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:13.040Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:14.055Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:15.071Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:16.084Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:17.093Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:18.107Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:19.117Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:20.130Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:21.146Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:22.162Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:23.176Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:24.189Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:25.204Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:26.221Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:27.233Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:28.249Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:29.259Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 RNl+ 00:00:00 -                        agent-leak-app-
+2026-12-17T14:23:30.267Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:31.285Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:32.303Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:33.321Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-
+2026-12-17T14:23:34.335Z
+    PID     TID STAT     TIME WCHAN                    COMMAND
+     17      17 SNl+ 00:00:00 futex_wait               agent-leak-app-
+     17      94 RNl+ 00:00:00 -                        agent-leak-app-
+     17      95 SNl+ 00:00:00 poll_schedule_timeout    agent-leak-app-

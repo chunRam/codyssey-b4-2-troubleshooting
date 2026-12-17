@@ -1,0 +1,12 @@
+*.zip
+.env*
+*.key
+.DS_Store
+agent-leak-app*
+results/*/
+!results/20261217T142048Z-cs2J2m/
+!results/20261217T142057Z-lWctvX/
+!results/20261217T142203Z-lcxRvC/
+!results/20261217T142220Z-JkmRSi/
+!results/20261217T142249Z-7UhPAy/
+!results/20261217T142254Z-fKGzD7/

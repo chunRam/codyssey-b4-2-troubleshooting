@@ -1,0 +1,6 @@
+MEMORY_LIMIT=512 CPU_MAX_OCCUPY=30 MULTI_THREAD_ENABLE=false
+window_s=40 start=2026-12-17T14:22:54.683Z
+top_interval_s=0.1
+launcher=11 pid=17 listen_port=15034 inode=11017
+observation_limit=2026-12-17T14:23:34.811Z
+end=2026-12-17T14:23:34.836Z exit=143

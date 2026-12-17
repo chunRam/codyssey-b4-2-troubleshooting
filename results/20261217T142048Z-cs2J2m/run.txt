@@ -1,0 +1,4 @@
+MEMORY_LIMIT=64 CPU_MAX_OCCUPY=30 MULTI_THREAD_ENABLE=false
+window_s=90 start=2026-12-17T14:20:48.842Z
+launcher=11 pid=17 listen_port=15034 inode=1649
+end=2026-12-17T14:20:57.098Z exit=137
